@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia · Los orígenes de la Edad Moderna</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f0e8;--paper:#fffef9;--ink:#2c2416;--dim:#7a6e5f;--line:#e0d8c8;
+  --shadow:0 2px 8px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:32px 16px 60px;}
+
+.header{text-align:center;max-width:720px;margin:0 auto 36px;}
+.header-label{font-family:'Inter',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;}
+.header h1{font-family:'Lora',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.2;}
+.header p{margin-top:10px;font-size:.88rem;color:var(--dim);line-height:1.6;}
+.divider{width:60px;height:2px;background:var(--ink);margin:18px auto 0;opacity:.15;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1100px;margin:0 auto;}
+
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--cc);padding:22px 20px 18px;cursor:pointer;position:relative;transition:box-shadow .2s,transform .2s;box-shadow:var(--shadow);}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card-num{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--cc);font-weight:600;margin-bottom:6px;}
+.card h2{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:8px;}
+.card-preview{font-size:.82rem;color:var(--dim);line-height:1.55;}
+.card-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.75rem;color:var(--cc);font-weight:600;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+.card-footer span{opacity:.5;font-size:.7rem;color:var(--dim);}
+
+.ov{position:fixed;inset:0;background:rgba(44,36,22,0.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 32px;opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto;}
+.ov.on{opacity:1;pointer-events:all;}
+
+.modal{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--mc);width:100%;max-width:820px;margin:auto;transform:translateY(12px) scale(.98);transition:transform .28s;box-shadow:0 8px 40px rgba(0,0,0,0.15);}
+.ov.on .modal{transform:none;}
+
+.mhead{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--paper);z-index:5;}
+.mnum{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:4px;}
+.mtitle{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;color:var(--ink);}
+.mclose{background:none;border:1px solid var(--line);color:var(--dim);width:30px;height:30px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,color .2s;}
+.mclose:hover{border-color:var(--mc);color:var(--ink);}
+
+.mbody{padding:24px 26px 36px;}
+
+.sec{margin-bottom:24px;}
+.sec-title{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+
+.def{background:#f9f6f0;border-left:3px solid var(--mc);padding:10px 14px;margin-bottom:12px;font-size:.9rem;line-height:1.65;color:var(--ink);}
+.def strong{color:var(--mc);}
+
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:7px;}
+ul.clean li{display:flex;gap:10px;font-size:.88rem;line-height:1.6;color:#3a3228;}
+ul.clean li::before{content:'—';color:var(--mc);flex-shrink:0;font-weight:600;}
+ul.clean li strong{color:var(--ink);}
+
+table.t{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:4px;}
+table.t th{background:#f0ebe0;color:var(--ink);font-weight:600;padding:8px 12px;text-align:left;border:1px solid var(--line);}
+table.t td{padding:8px 12px;border:1px solid var(--line);color:#3a3228;vertical-align:top;line-height:1.5;}
+table.t tr:nth-child(even) td{background:#faf7f2;}
+
+.kc{display:inline-block;background:#f0ebe0;border:1px solid var(--line);padding:2px 8px;font-size:.78rem;font-weight:600;color:var(--ink);margin:2px 2px 4px 0;}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+@media(max-width:540px){.two{grid-template-columns:1fr;}}
+.box{background:#f9f6f0;border:1px solid var(--line);padding:13px 14px;}
+.box h4{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:8px;}
+
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+@media(max-width:540px){.four{grid-template-columns:1fr;}}
+.numbox{background:#f9f6f0;border:1px solid var(--line);border-left:3px solid var(--mc);padding:12px 14px;}
+.numbox .nb-num{font-family:'Lora',serif;font-size:.75rem;font-weight:600;color:var(--mc);margin-bottom:5px;}
+.numbox p{font-size:.83rem;line-height:1.6;color:#3a3228;}
+.numbox p strong{color:var(--ink);}
+
+.summary{background:#f0ebe0;border:1px solid #d8d0bc;padding:13px 16px;margin-top:24px;}
+.summary-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.summary p{font-family:'Lora',serif;font-size:.9rem;font-style:italic;line-height:1.7;color:var(--ink);}
+
+.ejemplo{background:#fef7e0;border-left:3px solid var(--mc);padding:8px 14px;margin:6px 0;font-size:.85rem;font-family:'Lora',serif;font-style:italic;color:#4a3e2c;}
+.ejemplo strong{font-style:normal;font-weight:600;color:var(--mc);}
+
+.cc1{--cc:#c0392b;} .cc2{--cc:#2980b9;} .cc3{--cc:#27ae60;} .cc4{--cc:#8e44ad;}
+.cc5{--cc:#e67e22;} .cc6{--cc:#16a085;} .cc7{--cc:#d35400;} .cc8{--cc:#1abc9c;}
+.cc9{--cc:#c0392b;} .cc10{--cc:#2980b9;}
+.mc1{--mc:#c0392b;} .mc2{--mc:#2980b9;} .mc3{--mc:#27ae60;} .mc4{--mc:#8e44ad;}
+.mc5{--mc:#e67e22;} .mc6{--mc:#16a085;} .mc7{--mc:#d35400;} .mc8{--mc:#1abc9c;}
+.mc9{--mc:#c0392b;} .mc10{--mc:#2980b9;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Historia · Edad Moderna</div>
+  <h1>Los orígenes de la Edad Moderna</h1>
+  <p>10 tarjetas · Haz clic para ver el contenido completo</p>
+  <div class="divider"></div>
+</div>
+
+<div class="grid">
+  <div class="card cc1" onclick="open_(0)">
+    <div class="card-num">Tarjeta 01</div>
+    <h2>Europa al inicio de la Edad Moderna</h2>
+    <p class="card-preview">Los Estados modernos consolidan su poder sobre territorio y población. Inglaterra, Francia, el Sacro Imperio, Castilla y Aragón, el Imperio otomano y la península italiana definen el mapa de finales del siglo XV.</p>
+    <div class="card-footer">Ver contenido completo <span>siglo XV · Estados modernos</span></div>
+  </div>
+  <div class="card cc2" onclick="open_(1)">
+    <div class="card-num">Tarjeta 02</div>
+    <h2>La evolución de las formas de poder</h2>
+    <p class="card-preview">La monarquía autoritaria sustituye al feudalismo. Centralización, gran burocracia, ejército permanente, cuerpo diplomático y reducción del poder nobiliario son sus pilares.</p>
+    <div class="card-footer">Ver contenido completo <span>monarquía autoritaria</span></div>
+  </div>
+  <div class="card cc3" onclick="open_(2)">
+    <div class="card-num">Tarjeta 03</div>
+    <h2>Los cambios económicos</h2>
+    <p class="card-preview">Expansión agrícola y artesanal, auge del comercio de lujo y desarrollo del capitalismo comercial. Las ciudades crecen como centros industriales y mercantiles.</p>
+    <div class="card-footer">Ver contenido completo <span>economía · siglo XV</span></div>
+  </div>
+  <div class="card cc4" onclick="open_(3)">
+    <div class="card-num">Tarjeta 04</div>
+    <h2>Las transformaciones sociales</h2>
+    <p class="card-preview">Crecimiento demográfico, sociedad estamental, nobleza y clero privilegiados, ascenso de la burguesía y liberación parcial de algunos campesinos.</p>
+    <div class="card-footer">Ver contenido completo <span>sociedad · estamentos</span></div>
+  </div>
+  <div class="card cc5" onclick="open_(4)">
+    <div class="card-num">Tarjeta 05</div>
+    <h2>La unión de las coronas y los Reyes Católicos</h2>
+    <p class="card-preview">Isabel de Castilla y Fernando de Aragón se casan en 1469. Unión dinástica, no territorial: leyes, monedas e instituciones propias. Política peninsular: Granada, Navarra, Portugal.</p>
+    <div class="card-footer">Ver contenido completo <span>Reyes Católicos · 1469</span></div>
+  </div>
+  <div class="card cc6" onclick="open_(5)">
+    <div class="card-num">Tarjeta 06</div>
+    <h2>Las instituciones del gobierno monárquico</h2>
+    <p class="card-preview">Consejos, Secretarios, Ejército profesional, Santa Hermandad, Contaduría, Corregidores, Virreyes, Real Audiencia y Órdenes militares: la estructura del Estado moderno español.</p>
+    <div class="card-footer">Ver contenido completo <span>instituciones</span></div>
+  </div>
+  <div class="card cc7" onclick="open_(6)">
+    <div class="card-num">Tarjeta 07</div>
+    <h2>La política exterior de los Reyes Católicos</h2>
+    <p class="card-preview">Expansión mediterránea frente a Francia (Nápoles, Rosellón). Control del norte de África. Alianzas matrimoniales con Inglaterra, Austria, Portugal y Borgoña para aislar a Francia.</p>
+    <div class="card-footer">Ver contenido completo <span>política exterior</span></div>
+  </div>
+  <div class="card cc8" onclick="open_(7)">
+    <div class="card-num">Tarjeta 08</div>
+    <h2>La uniformidad religiosa</h2>
+    <p class="card-preview">Capitulaciones de Granada, expulsión y conversión de sefardíes y moriscos, y la Inquisición como instrumento de control. La fe católica como pilar del Estado.</p>
+    <div class="card-footer">Ver contenido completo <span>religión · Inquisición</span></div>
+  </div>
+  <div class="card cc9" onclick="open_(8)">
+    <div class="card-num">Tarjeta 09</div>
+    <h2>Las causas de la expansión europea</h2>
+    <p class="card-preview">Causas económicas (bloqueo otomano, productos de lujo), políticas (rivalidad Portugal–Castilla), religiosas (misión cristiana) y técnicas (brújula, astrolabio, carabelas).</p>
+    <div class="card-footer">Ver contenido completo <span>expansión · siglo XV</span></div>
+  </div>
+  <div class="card cc10" onclick="open_(9)">
+    <div class="card-num">Tarjeta 10</div>
+    <h2>Los grandes descubrimientos y las culturas americanas</h2>
+    <p class="card-preview">Descubrimientos portugueses, el proyecto de Colón, el Tratado de Tordesillas, Magallanes-Elcano y las civilizaciones azteca, maya e inca.</p>
+    <div class="card-footer">Ver contenido completo <span>Colón · América · 1492</span></div>
+  </div>
+</div>
+
+<!-- Modal overlay -->
+<div class="ov" id="ov" onclick="bgClose(event)">
+  <div class="modal" id="mo">
+    <div class="mhead">
+      <div>
+        <div class="mnum" id="mnum"></div>
+        <div class="mtitle" id="mtitle"></div>
+      </div>
+      <button class="mclose" onclick="close_()">✕</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+const D=[
+
+// 01 Europa al inicio de la Edad Moderna
+{num:"Tarjeta 01",title:"Europa al inicio de la Edad Moderna",c:"mc1",html:`
+<div class="sec">
+  <div class="sec-title">¿Qué es un Estado moderno?</div>
+  <div class="def">Los <strong>Estados modernos</strong> ejercieron su poder y aplicaron sus leyes sobre una población y un territorio. Se enfrentaron con otros reinos en diversas guerras y, en ocasiones, llegaron a acuerdos.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Los grandes poderes europeos (finales siglo XV)</div>
+  <div class="four">
+    <div class="numbox"><div class="nb-num">Inglaterra</div><p>Reino debilitado por las guerras civiles y el conflicto contra Francia. Monarquía en reconstrucción.</p></div>
+    <div class="numbox"><div class="nb-num">Francia</div><p>Monarquía centralizada y poderosa gracias a su numerosa población y gran riqueza.</p></div>
+    <div class="numbox"><div class="nb-num">Sacro Imperio Germánico</div><p>Conjunto de territorios bajo el dominio de los <strong>Habsburgo</strong>. Muy descentralizado.</p></div>
+    <div class="numbox"><div class="nb-num">Imperio Otomano</div><p>Gran expansión territorial en tres continentes: Asia, África y Europa.</p></div>
+    <div class="numbox"><div class="nb-num">Castilla y Aragón</div><p>Unión dinástica posible gracias al matrimonio de Isabel y Fernando a finales del siglo XV.</p></div>
+    <div class="numbox"><div class="nb-num">Península Italiana</div><p>Dividida en varios Estados: Venecia, Milán, Florencia y los Estados Pontificios.</p></div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>A finales del siglo XV, Europa estaba formada por Estados que competían entre sí por el poder y el territorio. La centralización del poder real y la formación de diplomacia y ejércitos permanentes caracterizaban a los Estados más fuertes.</p>
+</div>
+`},
+
+// 02 La evolución de las formas de poder
+{num:"Tarjeta 02",title:"La evolución de las formas de poder",c:"mc2",html:`
+<div class="sec">
+  <div class="sec-title">De la Edad Media a la Edad Moderna</div>
+  <div class="def">Entre los siglos XIV, XV y XVI, la monarquía adoptó medidas para convertirse en una <strong>monarquía autoritaria</strong>, basada en los siguientes principios:</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Los pilares de la monarquía autoritaria</div>
+  <div class="four">
+    <div class="numbox"><div class="nb-num">Centralización del poder real</div><p>El monarca ostentaba la máxima autoridad y favorecía a los grupos privilegiados, especialmente la <strong>burguesía</strong>, contra la nobleza.</p></div>
+    <div class="numbox"><div class="nb-num">Gran cuerpo burocrático</div><p>Funcionarios pagados por el monarca, que trabajaban a su servicio directo.</p></div>
+    <div class="numbox"><div class="nb-num">Reducción del poder de la nobleza</div><p>Desde el siglo XV los reyes sometieron a los nobles, a menudo mediante <strong>alianzas matrimoniales</strong>.</p></div>
+    <div class="numbox"><div class="nb-num">Impuestos regulares</div><p>Para financiar el Estado, los monarcas buscaron recursos centralizados en una <strong>Hacienda real</strong>.</p></div>
+    <div class="numbox"><div class="nb-num">Corte permanente</div><p>Se redujeron los órganos tradicionales (Cortes, estamentos) y se crearon <strong>consejos reales</strong> de confianza.</p></div>
+    <div class="numbox"><div class="nb-num">Cuerpo diplomático</div><p>Embajadores en distintos territorios europeos para defender los intereses del monarca.</p></div>
+    <div class="numbox"><div class="nb-num">Ejército permanente</div><p>El rey contaba con su propia fuerza armada, sin depender de los nobles. Fue uno de los pilares más importantes del Estado moderno.</p></div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>La monarquía autoritaria centralizó el poder, creó instituciones permanentes y redujo la dependencia del rey respecto a la nobleza. Esto supuso el fin del modelo feudal medieval y el inicio del Estado moderno.</p>
+</div>
+`},
+
+// 03 Los cambios económicos
+{num:"Tarjeta 03",title:"Los cambios económicos al inicio de la Edad Moderna",c:"mc3",html:`
+<div class="sec">
+  <div class="sec-title">Las grandes transformaciones del siglo XV</div>
+  <div class="def">A lo largo del siglo XV se produjeron transformaciones en todos los ámbitos que dieron como resultado un <strong>nuevo modelo económico</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Las cuatro grandes transformaciones</div>
+  <ul class="clean">
+    <li><strong>Expansión de la agricultura</strong>: ocupación de nuevas tierras, mejoras técnicas agrícolas y mayor demanda de alimentos por el crecimiento demográfico.</li>
+    <li><strong>Aumento de la producción artesanal</strong>: reducción del control de los gremios medievales e incremento de la demanda asociado al crecimiento demográfico.</li>
+    <li><strong>Expansión comercial</strong>: reactivación de rutas mercantiles medievales y apertura de nuevos itinerarios de larga distancia, vinculados a productos de lujo como la seda, los metales preciosos o las especias.</li>
+    <li><strong>Desarrollo del capitalismo comercial</strong>: desde el siglo XIV aparecen agentes de cambio, banqueros y prestamistas. Se introdujeron prácticas financieras que reducían el uso del metálico (letras de cambio, seguros).</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">El crecimiento urbano</div>
+  <div class="def">Estas transformaciones provocaron el crecimiento de las ciudades, convertidas en <strong>centros industriales y comerciales</strong>. En el siglo XVI, las más importantes de Europa eran París, Nápoles, Venecia, Milán, Sevilla, Granada, Lyon o Amberes.</div>
+  <div class="ejemplo"><strong>Dato:</strong> Muchas ciudades no superaban los 30 000 habitantes. Solo las más grandes de Europa alcanzaban esa cifra.</div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>El siglo XV fue un periodo de transformación económica: la agricultura y la artesanía crecieron, el comercio se amplió a largas distancias y nació el capitalismo comercial con nuevos instrumentos financieros.</p>
+</div>
+`},
+
+// 04 Las transformaciones sociales
+{num:"Tarjeta 04",title:"Las transformaciones sociales",c:"mc4",html:`
+<div class="sec">
+  <div class="sec-title">El crecimiento demográfico</div>
+  <div class="def">En el siglo XV tuvo lugar un intenso <strong>crecimiento de la población en Europa</strong>, especialmente en Francia y Alemania. Las causas fueron una mayor producción de alimentos y una disminución de las epidemias. Así se superó la crisis demográfica del siglo anterior.</div>
+  <div class="ejemplo"><strong>Nota:</strong> La mortalidad seguía siendo muy elevada, sobre todo la infantil, por lo que la esperanza de vida era muy baja.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">La sociedad estamental y sus cambios</div>
+  <div class="four">
+    <div class="numbox"><div class="nb-num">Nobleza y clero (privilegiados)</div><p>Exentos de impuestos, ocupaban los cargos administrativos y poseían la mayoría de las tierras. Sin embargo, cedieron poder político a la autoridad real.</p></div>
+    <div class="numbox"><div class="nb-num">Burguesía (tercer estado)</div><p>Enriquecida gracias al comercio y las finanzas. Ganó prestigio e influencia social y económica crecientes.</p></div>
+    <div class="numbox"><div class="nb-num">Campesinos</div><p>En algunas regiones europeas consiguieron liberarse de la servidumbre feudal. En Europa central y oriental, sin embargo, se mantuvo el modelo feudal.</p></div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>La sociedad seguía siendo estamental, pero el siglo XV trajo cambios: la nobleza cedió poder político, la burguesía ascendió socialmente gracias al comercio y algunos campesinos lograron liberarse de la servidumbre.</p>
+</div>
+`},
+
+// 05 La unión de las coronas
+{num:"Tarjeta 05",title:"La unión de las coronas y los Reyes Católicos",c:"mc5",html:`
+<div class="sec">
+  <div class="sec-title">La unión dinástica (1469)</div>
+  <div class="def">En 1469 contrajeron matrimonio la princesa <strong>Isabel</strong>, hermana del rey Enrique IV de Castilla, y el príncipe <strong>Fernando</strong>, heredero del rey Juan II de Aragón. No fue una unificación de reinos: cada corona mantuvo sus leyes, instituciones, fronteras y monedas, pero gobernaron conjuntamente.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">La política peninsular</div>
+  <ul class="clean">
+    <li><strong>Granada</strong>: el reino nazarí estaba en guerra civil. Los Reyes Católicos lo aprovecharon para conquistarlo. En 1492 el sultán Boabdil se rindió, culminando la <strong>conquista cristiana</strong> de la Península.</li>
+    <li><strong>Navarra</strong>: en 1512, Fernando el Católico utilizó la alianza de este reino con Francia como excusa para invadirlo e incorporarlo a la Corona de Castilla.</li>
+    <li><strong>Portugal</strong>: vinculación mediante alianzas matrimoniales. Isabel, hija de los Reyes Católicos, se casó con el rey Manuel I. Tras su muerte, se casó con María, otra de sus hijas.</li>
+  </ul>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>El matrimonio de Isabel y Fernando en 1469 fue una unión dinástica, no territorial. Aun así, permitió gobernar conjuntamente y llevar a cabo una política común: la conquista de Granada, la incorporación de Navarra y las alianzas con Portugal.</p>
+</div>
+`},
+
+// 06 Las instituciones del gobierno monárquico
+{num:"Tarjeta 06",title:"Las instituciones del gobierno monárquico",c:"mc6",html:`
+<div class="sec">
+  <div class="sec-title">El objetivo</div>
+  <div class="def">El objetivo de los Reyes Católicos fue imponer en sus dominios la <strong>plena autoridad de la monarquía</strong>: se controló a la nobleza y a la Iglesia a cambio de mantener sus privilegios económicos y sociales.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Las principales instituciones</div>
+  <table class="t">
+    <tr><th>Institución</th><th>Función</th></tr>
+    <tr><td><strong>Consejos</strong></td><td>Asambleas de juristas y funcionarios asesores. Destacaron el Consejo de Estado, de Guerra, de Hacienda y los referentes a Castilla y Aragón.</td></tr>
+    <tr><td><strong>Secretarios reales</strong></td><td>Personas de confianza del rey; enlace entre los distintos consejos.</td></tr>
+    <tr><td><strong>Contaduría Real de Hacienda</strong></td><td>Recaudaba impuestos. Los Reyes Católicos ampliaron los existentes e implantaron nuevos.</td></tr>
+    <tr><td><strong>Corregidores</strong></td><td>Funcionarios que presidían los ayuntamientos en nombre del monarca para controlar el poder de las ciudades.</td></tr>
+    <tr><td><strong>Virreyes</strong></td><td>Representaban a los monarcas en cada uno de los reinos de la Corona.</td></tr>
+    <tr><td><strong>Ejército profesional</strong></td><td>Las tropas reales recibían el sueldo de los monarcas, sin depender de la nobleza.</td></tr>
+    <tr><td><strong>Santa Hermandad</strong></td><td>Fundada en 1476. Cuerpo armado encargado de perseguir criminales; una especie de policía de la época.</td></tr>
+    <tr><td><strong>Real Audiencia o Chancillería</strong></td><td>Fundada para extender y reforzar la aplicación de la justicia.</td></tr>
+    <tr><td><strong>Órdenes militares</strong></td><td>Quedaron bajo el control de la monarquía; el rey controlaba también sus bienes.</td></tr>
+  </table>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>Los Reyes Católicos construyeron un sólido aparato estatal: consejos asesores, funcionarios reales en las ciudades (corregidores), virreyes en los reinos, hacienda centralizada y ejército propio. El Estado moderno español tomaba forma.</p>
+</div>
+`},
+
+// 07 La política exterior
+{num:"Tarjeta 07",title:"La política exterior de los Reyes Católicos",c:"mc7",html:`
+<div class="sec">
+  <div class="sec-title">Objetivos e instrumentos</div>
+  <div class="def">Los Reyes Católicos ampliaron sus dominios por Europa mediante la <strong>conquista</strong> y la <strong>negociación a través de alianzas matrimoniales</strong> de sus cinco hijos con las casas reales europeas.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">La expansión mediterránea</div>
+  <ul class="clean">
+    <li>La prioridad de Aragón era el ámbito mediterráneo. Con Francia luchó por el dominio de <strong>Nápoles</strong>.</li>
+    <li>Este enfrentamiento permitió recuperar los condados del <strong>Rosellón y la Cerdaña</strong>, en el sur de Francia.</li>
+    <li>Para controlar el Mediterráneo, se conquistaron plazas en el <strong>norte de África</strong>: Melilla, Orán o Bujía.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Las alianzas matrimoniales</div>
+  <div class="def">Para aislar a Francia, los Reyes Católicos vincularon sus hijos con otras casas reales europeas:</div>
+  <table class="t">
+    <tr><th>Hijo/a</th><th>Matrimonio</th></tr>
+    <tr><td><strong>Isabel</strong> (y tras su muerte, María)</td><td>Con Manuel de Portugal</td></tr>
+    <tr><td><strong>Juan y Juana</strong></td><td>Con Margarita de Austria y Felipe de Borgoña (Habsburgo)</td></tr>
+    <tr><td><strong>Catalina</strong></td><td>Con el futuro Enrique VIII de Inglaterra</td></tr>
+  </table>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>La política exterior de los Reyes Católicos combinó la expansión militar en el Mediterráneo y el norte de África con una hábil red de alianzas matrimoniales que unió a España con Portugal, los Habsburgo e Inglaterra para aislar a Francia.</p>
+</div>
+`},
+
+// 08 La uniformidad religiosa
+{num:"Tarjeta 08",title:"La uniformidad religiosa",c:"mc8",html:`
+<div class="sec">
+  <div class="sec-title">El objetivo religioso</div>
+  <div class="def">Para los Reyes Católicos, la <strong>uniformidad religiosa</strong> de sus reinos fue uno de los principales objetivos de su política. La unión de las dos coronas fue el momento esperado para terminar la conquista cristiana: solo quedaba el reino nazarí de Granada.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Las cuatro grandes medidas</div>
+  <div class="four">
+    <div class="numbox">
+      <div class="nb-num">① Capitulaciones de Granada</div>
+      <p>Tras diez años de guerra, los Reyes Católicos y el sultán <strong>Boabdil</strong> firmaron las <strong>Capitulaciones de Granada</strong>: la rendición a cambio de algunas concesiones, como el permiso para practicar su religión a los musulmanes granadinos como vasallos.</p>
+    </div>
+    <div class="numbox">
+      <div class="nb-num">② Expulsión de los sefardíes</div>
+      <p>Los Reyes Católicos buscaban la unidad religiosa. Por eso obligaron a los <strong>judíos peninsulares</strong> (llamados <strong>sefardíes</strong>) a convertirse al catolicismo. Quienes se negaron fueron expulsados. Los que aceptaron recibieron el nombre de <strong>conversos</strong>.</p>
+    </div>
+    <div class="numbox">
+      <div class="nb-num">③ Los moriscos</div>
+      <p>Algo similar ocurrió con los musulmanes. Las autoridades les obligaron a elegir entre la conversión al catolicismo o la expulsión. Quienes aceptaron convertirse recibieron el nombre de <strong>moriscos</strong>.</p>
+    </div>
+    <div class="numbox">
+      <div class="nb-num">④ La Inquisición</div>
+      <p>La <strong>Inquisición</strong> adquirió nuevas funciones: primero vigiló que los conversos y moriscos cumplieran con las obligaciones de la religión cristiana. Posteriormente castigó a quienes profesaran cualquier otra religión, como moriscos o protestantes.</p>
+    </div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>La uniformidad religiosa fue un pilar del Estado de los Reyes Católicos: la conquista de Granada, la conversión o expulsión de judíos y musulmanes, y la Inquisición como instrumento de control conformaron una política que buscaba una sola fe en todos los reinos.</p>
+</div>
+`},
+
+// 09 Las causas de la expansión europea
+{num:"Tarjeta 09",title:"Las causas de la expansión europea",c:"mc9",html:`
+<div class="sec">
+  <div class="sec-title">¿Por qué comenzaron los grandes viajes?</div>
+  <div class="def">Los europeos comenzaron a hacer grandes viajes por el mundo a partir de <strong>finales del siglo XV</strong>. Las razones fueron de cuatro tipos:</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Las cuatro causas</div>
+  <div class="four">
+    <div class="numbox">
+      <div class="nb-num">Económicas</div>
+      <p>Algunos productos de lujo demandados en Europa —<strong>especias, tintes y oro</strong>— procedían de África y Asia. En 1453, los otomanos conquistaron Constantinopla y <strong>bloquearon las rutas tradicionales</strong> hacia Oriente, obligando a buscar alternativas. Además se difundió el uso de <strong>créditos y seguros</strong> para financiar expediciones.</p>
+    </div>
+    <div class="numbox">
+      <div class="nb-num">Políticas</div>
+      <p>Finalizada la conquista de la Península, <strong>Portugal y Castilla rivalizaron</strong> por expandir sus territorios. La única vía era el océano Atlántico. En la década de 1490, los Reyes Católicos dominaron el <strong>archipiélago canario</strong>, fundamental para explorar la ruta del oeste.</p>
+    </div>
+    <div class="numbox">
+      <div class="nb-num">Religiosas</div>
+      <p>Muchas exploraciones tenían <strong>espíritu misionero</strong>. Los sacerdotes propagaban el cristianismo por el mundo acompañando a los descubridores.</p>
+    </div>
+    <div class="numbox">
+      <div class="nb-num">Técnicas</div>
+      <p>La revolución científica proporcionó instrumentos cruciales: el <strong>timón, la brújula, el astrolabio</strong> y los <strong>portulanos</strong>. Se construyeron embarcaciones más grandes y apropiadas para las travesías oceánicas: las <strong>carabelas</strong>.</p>
+    </div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>La expansión europea fue el resultado de una confluencia de factores: la necesidad económica de nuevas rutas comerciales, la rivalidad política entre potencias, el afán misionero y los avances técnicos que hicieron posibles los viajes oceánicos.</p>
+</div>
+`},
+
+// 10 Los grandes descubrimientos y las culturas americanas
+{num:"Tarjeta 10",title:"Los grandes descubrimientos y las culturas americanas",c:"mc10",html:`
+<div class="sec">
+  <div class="sec-title">Los descubrimientos portugueses</div>
+  <div class="def">Las exploraciones portuguesas comenzaron en el siglo XV, impulsadas por <strong>Enrique el Navegante</strong>, con el objetivo de alcanzar la India por mar. Descubrieron Madeira y las Azores, exploraron el golfo de Guinea. En 1488, <strong>Bartolomé Díaz</strong> dobló el cabo de Buena Esperanza. Diez años más tarde, <strong>Vasco de Gama</strong> consiguió llegar a la India.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">El proyecto de Colón y el Tratado de Tordesillas</div>
+  <ul class="clean">
+    <li><strong>Cristóbal Colón</strong>, navegante genovés, proyectó llegar a Japón, China y la India navegando hacia el oeste. Los Reyes Católicos lo aceptaron. Colón partió el 3 de agosto de 1492 y llegó al Caribe el 12 de octubre.</li>
+    <li>El rey Juan II de Portugal reclamó esas tierras. En 1494 se firmó el <strong>Tratado de Tordesillas</strong>: un meridiano dividía el mundo en hemisferio portugués y hemisferio castellano.</li>
+    <li>En 1519-1522, <strong>Magallanes y Elcano</strong> completaron la primera vuelta al mundo.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Las culturas americanas prehispanas</div>
+  <div class="def">Colón llegó a un continente habitado por civilizaciones muy variadas (<strong>culturas precolombinas</strong>). Compartían economía agrícola, grandes ciudades, sociedades jerarquizadas, religiones politeístas y gran desarrollo cultural.</div>
+  <div class="two">
+    <div class="box">
+      <h4>Aztecas (Mesoamérica)</h4>
+      Llegaron al valle de México en el siglo XIII. Capital: <strong>Tenochtitlán</strong>. Técnicas agrícolas avanzadas (chinampas). Escritura pictográfica. Dios principal: <strong>Huitzilopochtli</strong>.
+    </div>
+    <div class="box">
+      <h4>Mayas (Yucatán, Guatemala)</h4>
+      Apogeo entre los siglos III y VIII. Ciudades-estado como <strong>Tikal o Palenque</strong>. Economía basada en el maíz y cacao. Escritura jeroglífica, número cero, calendario complejo.
+    </div>
+    <div class="box">
+      <h4>Incas (Andes)</h4>
+      Gran imperio: Ecuador, Perú, Bolivia y norte de Chile y Argentina. Capital: <strong>Cuzco</strong>. Sistema de mita (trabajo para el Estado). Economía de terrazas, llamas y alpacas. Dios principal: <strong>Viracocha</strong>.
+    </div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Idea clave</div>
+  <p>Los descubrimientos europeos conectaron dos mundos: el viejo continente y unas civilizaciones americanas altamente desarrolladas. El Tratado de Tordesillas reguló el reparto del "nuevo mundo" entre Portugal y Castilla.</p>
+</div>
+`}
+];
+
+function open_(i){
+  const d=D[i], ov=document.getElementById('ov'), mo=document.getElementById('mo');
+  mo.className='modal '+d.c;
+  document.getElementById('mnum').textContent=d.num;
+  document.getElementById('mtitle').textContent=d.title;
+  document.getElementById('mbody').innerHTML=d.html;
+  ov.classList.add('on');
+  document.body.style.overflow='hidden';
+  ov.scrollTop=0;
+}
+function close_(){
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow='';
+}
+function bgClose(e){if(e.target===document.getElementById('ov'))close_();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_();});
+</script>
+</body>
+</html>
